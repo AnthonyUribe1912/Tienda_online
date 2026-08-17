@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block titulo %}Catálogo de Productos{% endblock %}
+
+{% block content %}
+<h1 class="mb-4 text-center">Catálogo de Productos</h1>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for producto in productos %}
+    <div class="col">
+        <div class="card h-100 shadow-sm overflow-hidden">
+            <img src="{{ url_for('static', filename='uploads/' + (producto.imagen if producto.imagen else 'default.jpg')) }}" 
+                 class="card-img-top" 
+                 alt="{{ producto.nombre }}"
+                 style="height: 200px; object-fit: cover;">
+
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-secondary">{{ producto.tipo | upper }}</span>
+                    <small class="text-muted">{{ producto.codigo }}</small>
+                </div>
+
+                <h5 class="card-title">{{ producto.nombre }}</h5>
+
+                <p class="card-text text-muted small mb-3">
+                    {{ producto.ficha() }}
+                </p>
+
+                <div>
+                    <p class="mb-0 text-muted small">Precio base: <del>${{ "%.2f"|format(producto.precio_base) }}</del></p>
+                    <h4 class="text-primary fw-bold mb-0">
+                        Final: ${{ "%.2f"|format(producto.precio_final()) }}
+                    </h4>
+                </div>
+            </div>
+            
+            <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center">
+                <small class="text-muted">Stock: {{ producto.stock }}</small>
+                
+                {# Acciones para Administrador #}
+                {% if session.get('usuario_rol') == 'admin' %}
+                <div class="btn-group btn-group-sm">
+                    <a href="{{ url_for('editar_producto', producto_id=producto.id) }}" class="btn btn-outline-primary">✏️ Editar</a>
+                    <form action="{{ url_for('eliminar_producto', producto_id=producto.id) }}" method="POST" onsubmit="return confirm('¿Desactivar producto?');" class="d-inline">
+                        <button type="submit" class="btn btn-outline-danger">🗑️</button>
+                    </form>
+                </div>
+                {% endif %}
+
+                {# Acciones para Cliente #}
+                {% if session.get('usuario_rol') == 'cliente' %}
+                <form action="{{ url_for('agregar_carrito', producto_id=producto.id) }}" method="POST">
+                    <button type="submit" class="btn btn-primary btn-sm">🛍️ Añadir al carrito</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <p class="alert alert-warning text-center">No hay productos disponibles en este momento.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block titulo %}Nuevo Producto Físico{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Agregar Producto Físico</h4>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('nuevo_producto_fisico') }}" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="codigo" class="form-label">Código</label>
+                        <input type="text" class="form-control" id="codigo" name="codigo" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre del Producto</label>
+                        <input type="text" class="form-control" id="nombre" name="nombre" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="imagen" class="form-label">Imagen del Producto</label>
+                        <input type="file" class="form-control" id="imagen" name="imagen" accept="image/*">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="precio_base" class="form-label">Precio Base ($)</label>
+                            <input type="number" step="0.01" class="form-control" id="precio_base" name="precio_base" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="stock" class="form-label">Stock</label>
+                            <input type="number" class="form-control" id="stock" name="stock" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="peso_kg" class="form-label">Peso (kg)</label>
+                            <input type="number" step="0.01" class="form-control" id="peso_kg" name="peso_kg" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="costo_envio_por_kg" class="form-label">Costo Envío/kg ($)</label>
+                            <input type="number" step="0.01" class="form-control" id="costo_envio_por_kg" name="costo_envio_por_kg" required>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between mt-3">
+                        <a href="{{ url_for('inicio') }}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">Guardar Producto</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
